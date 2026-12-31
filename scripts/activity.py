@@ -4,6 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 from string import Template
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/activity"
@@ -23,6 +24,19 @@ def graphql(query, **variables):
     return json.loads(subprocess.check_output(args))["data"]
 
 
+def published_version(slug, repo):
+    # The CLI is published to npm without a GitHub Release for every version.
+    if slug == "ai-dev-framework":
+        with urlopen("https://registry.npmjs.org/@alfredo-petri%2fai-dev-framework/latest",
+                     timeout=15) as response:
+            version = "v" + json.load(response)["version"]
+    else:
+        version = repo["latestRelease"]["tagName"]
+    if not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError(f"Unexpected published version for {slug}")
+    return version
+
+
 def snapshot():
     author = graphql('query { user(login: "alfredo-petri") { id } }')["user"]["id"]
     query = """
@@ -40,9 +54,7 @@ def snapshot():
         if repo["visibility"] != "PUBLIC":
             raise ValueError("Only public projects can appear in the snapshot")
         branch = repo["defaultBranchRef"]
-        version = repo["latestRelease"]["tagName"]
-        if not re.fullmatch(r"v?\d+\.\d+\.\d+", version):
-            raise ValueError("Unexpected release tag")
+        version = published_version(slug, repo)
         counts = (branch["target"]["history"]["totalCount"],
                   repo["pullRequests"]["totalCount"],
                   published_count(slug, repo["releases"]))
@@ -65,22 +77,13 @@ def published_count(slug, page):
 
 def project_header(slug, version, counts):
     name, subtitle, crop = PROJECTS[slug]
+    release_label = "GitHub release" if slug == "ai-dev-framework" else "Release"
     metrics = []
-    for i, (label, value) in enumerate(zip(("My commit", "Merged PR", "Release"), counts)):
-        if value != 1:
-            label += "s"
-        offset = -268 + i * 104
-        position = 17 + i * 33
-        metrics.append(f"""  <g class="desktop" text-anchor="middle">
-    <text class="value" x="100%" dx="{offset}" y="44">{value}</text>
-    <text x="100%" dx="{offset}" y="65">{label}</text>
-  </g>
-  <g class="mobile" display="none" text-anchor="middle">
-    <text x="{position}%" y="70" font-weight="bold">{value}</text>
-    <text x="{position}%" y="86">{label}</text>
-  </g>""")
+    for label, value in zip(("My commit", "Merged PR", release_label), counts):
+        if value:
+            metrics.append(f"{label}{'s' if value != 1 else ''}: {value}")
     return HEADER.substitute(name=name, subtitle=subtitle, version=version,
-                             crop=crop, metrics="\n".join(metrics))
+                             crop=crop, metrics=" · ".join(metrics))
 
 
 def main():

@@ -7,59 +7,58 @@
   <img src="https://raw.githubusercontent.com/alfredo-petri/alfredo-petri/main/assets/ascent-day.webp" width="100%" alt="A mountaineer follows a snowy ridge toward the summit.">
 </picture>
 
-I build software that uses **generative AI** to automate business processes, and **developer tools** that change how engineering teams plan, implement, and review software.
+I build **generative AI systems** for business automation and **developer tools** for planning, implementation, and code review.
 
-My work combines software architecture, AI agent orchestration, and context engineering. I design systems that define what agents can access, how their work is validated, and which decisions require human approval.
+When I design AI agents, I define what context they receive, which tools they can use, and when they need human approval.
 
 ## Selected projects
 
-### [<img src="assets/activity/scriptum-header.svg" width="100%" height="96" alt="Scriptum — AI agents and editorial governance">](https://github.com/alfredo-petri/scriptum)
+### [<img src="assets/activity/scriptum-header.svg" width="100%" height="76" alt="Scriptum — AI agents and editorial governance">](https://github.com/alfredo-petri/scriptum)
 
-A headless multilingual publishing engine where AI agents can propose content changes, but publication remains a human decision.
+In Scriptum, AI agents can propose translations but cannot publish them. Readers see the last approved revision until an editor publishes a new one.
 
-I designed the agent execution model around scoped permissions, execution budgets, approval workflows, and transactional authorization. Published content remains tied to an approved revision, even while new changes are being proposed.
+I designed the [worker](https://github.com/alfredo-petri/scriptum/blob/main/src/core/agents/worker.ts) to recheck permissions inside the transaction. If access is revoked mid-run, Scriptum rejects the write but records the cost of the model call.
 
-[![Agent architecture](assets/skills/agent-architecture.svg)](https://github.com/alfredo-petri/scriptum/blob/main/docs/agents.md) [![Run executor](assets/skills/run-executor.svg)](https://github.com/alfredo-petri/scriptum/blob/main/docs/executor.md) [![Authorization tests](assets/skills/authorization-tests.svg)](https://github.com/alfredo-petri/scriptum/blob/main/test/g03-run-revocation.test.ts)\
+[![Agent architecture](assets/skills/agent-architecture.svg)](https://github.com/alfredo-petri/scriptum/blob/main/docs/agents.md) [![Run executor](assets/skills/run-executor.svg)](https://github.com/alfredo-petri/scriptum/blob/main/src/ai/executor.ts) [![Authorization tests](assets/skills/authorization-tests.svg)](https://github.com/alfredo-petri/scriptum/blob/main/test/g03-run-revocation.test.ts)\
 <sub>[Latest release](https://github.com/alfredo-petri/scriptum/releases/latest) · [Library CI](https://github.com/alfredo-petri/scriptum/actions/workflows/ci.yml)</sub>
 
-### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="96" alt="AI Dev Framework — AI-assisted software engineering">](https://github.com/alfredo-petri/ai-dev-framework)
+### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — AI-assisted software engineering">](https://github.com/alfredo-petri/ai-dev-framework)
 
-A portable framework for coordinating specialized AI agents, reusable skills, and engineering workflows across development tools.
+I built the AI Dev Framework CLI to distribute shared instructions and reusable agent skills across coding tools.
 
-I built a CLI and a shared set of instructions that organize development around approved specifications, explicit contracts, implementation, testing, and independent code review.
+The spec-driven workflow assigns planning, implementation, and review to different agents. It calls for human approval of the plan and interface contracts before coding begins.
 
 [![Agent orchestration](assets/skills/agent-orchestration.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/agents/feature-module-agent.md) [![Quality review](assets/skills/quality-review.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/sub-agents/quality-guardian.md) [![CLI implementation](assets/skills/cli-implementation.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/bin/cli.js)\
-<sub>[Latest release](https://github.com/alfredo-petri/ai-dev-framework/releases/latest) · [Publish to npm](https://github.com/alfredo-petri/ai-dev-framework/actions/workflows/npm-publish.yml)</sub>
+<sub>[Changelog](https://github.com/alfredo-petri/ai-dev-framework/blob/master/CHANGELOG.md) · [Publish to npm](https://github.com/alfredo-petri/ai-dev-framework/actions/workflows/npm-publish.yml)</sub>
 
-### [<img src="assets/activity/morpheus-header.svg" width="100%" height="96" alt="Morpheus — Programmable design systems">](https://github.com/alfredo-petri/morpheus)
+### [<img src="assets/activity/morpheus-header.svg" width="100%" height="76" alt="Morpheus — Programmable design systems">](https://github.com/alfredo-petri/morpheus)
 
-A framework-independent design system that allows visual patterns to change while preserving brand identity, content, and accessibility constraints.
+Morpheus lets designers switch visual patterns without losing brand settings. I separated design rules and contrast checks from the rendering adapters.
 
-I separated the design core from its rendering adapters and exposed the same commands and domain rules to both a visual editor and AI agents through the Model Context Protocol (MCP).
+I generate Model Context Protocol (MCP) tools from the visual editor’s command catalog so AI agents follow the same rules as human editors.
 
-[![Design core](assets/skills/design-core.svg)](https://github.com/alfredo-petri/morpheus/blob/main/docs/core.md) [![MCP tools](assets/skills/mcp-tools.svg)](https://github.com/alfredo-petri/morpheus/blob/main/docs/design-mcp.md) [![Code examples](assets/skills/code-examples.svg)](https://github.com/alfredo-petri/morpheus/tree/main/examples)\
-<sub>[Latest release](https://github.com/alfredo-petri/morpheus/releases/latest) · [Package contract](https://github.com/alfredo-petri/morpheus/actions/workflows/package.yml)</sub>
+[![Design core](assets/skills/design-core.svg)](https://github.com/alfredo-petri/morpheus/blob/main/docs/core.md) [![MCP tools](assets/skills/mcp-tools.svg)](https://github.com/alfredo-petri/morpheus/blob/main/src/mcp/tools.ts) [![MCP tests](assets/skills/mcp-tests.svg)](https://github.com/alfredo-petri/morpheus/blob/main/test/editor-mcp.test.ts)\
+<sub>[Latest release](https://github.com/alfredo-petri/morpheus/releases/latest) · [Package CI](https://github.com/alfredo-petri/morpheus/actions/workflows/package.yml)</sub>
 
-## Engineering approach
+## How I design software
 
-- **Architecture:** I use Domain-Driven Design, Clean Architecture, and explicit contracts to keep business logic independent of frameworks, databases, and external providers.
-- **AI governance:** I define tool permissions, execution boundaries, validation criteria, and human approval requirements for AI agents.
-- **Development:** I use spec-driven development to coordinate planning, implementation, testing, and code review across human and AI contributors.
-- **Reliability:** I design for concurrency, idempotency, failure recovery, and traceability, and verify these behaviors through automated tests and continuous integration.
+- **AI governance.** I define which tools an agent can use, set execution budgets, and test what happens when permissions change.
+- **Architecture.** I use domain-driven design and [explicit contracts](https://github.com/alfredo-petri/morpheus/blob/main/src/editor/commands.ts) to keep business rules independent of frameworks and providers.
+- **Backend reliability.** My portfolio’s [Fastify API](https://github.com/alfredo-petri/portfolio/blob/main/apps/api/src/contact/routes.ts) handles retries without duplicating messages. Integration tests cover [idempotency conflicts](https://github.com/alfredo-petri/portfolio/blob/main/apps/api/src/contact/idempotent-contact-message.int.test.ts) and [jobs that expire in the queue](https://github.com/alfredo-petri/portfolio/blob/main/apps/worker/src/concurrency.int.test.ts).
 
-## Enterprise engineering
+## Industry experience
 
-At **Sipal**, I develop AI-powered automation solutions and make architectural decisions across backend services and web applications. I integrate proprietary systems, third-party solutions, and enterprise platforms such as SAP ERP.
+At **Sipal**, I design backend services and web dashboards for business automation. I integrate internal applications and third-party services with platforms such as SAP ERP.
 
-For invoice processing, I combined **multimodal OCR** with **large language models** to extract and validate document data. Our automation captured previously unrecorded operational data, helped teams identify bottlenecks, and reduced operating costs, manual errors, and processing time.
+I combined **multimodal OCR and large language models** to extract and validate invoice data. Our automation captured previously unrecorded data, helping teams trace transactions and identify bottlenecks. It also reduced processing time, costs, and manual errors. I added audit trails so teams can see who changed permissions and when.
 
-Previously, at **Bike Fácil**, I led frontend architecture and development for white-label web and mobile applications, integrating IoT devices and real-time communication into an urban mobility platform.
+At **Bike Fácil**, I led frontend architecture and development for white-label web and mobile apps that connect to smart bike stations and use WebSockets for real-time notifications.
 
 ## Technologies
 
-- **AI & automation:** LLMs, AI agents, MCP, context engineering, prompt engineering, multimodal OCR
-- **Application development:** TypeScript, Node.js, NestJS, React, Next.js, React Native
-- **Data & infrastructure:** PostgreSQL, MongoDB, SQL Server, Docker, GitHub Actions
+- **AI:** Context engineering, prompt engineering, agent skills, MCP, multimodal OCR
+- **Applications:** TypeScript, Node.js, NestJS, Fastify, React, Next.js, React Native
+- **Data and delivery:** PostgreSQL, MongoDB, SQL Server, Docker, GitHub Actions
 - **Testing:** Vitest, Jest, Playwright, Testing Library
 
 ## Connect
