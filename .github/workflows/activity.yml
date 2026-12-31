@@ -19,7 +19,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Commit only changed statistics
         run: |
-          git add -- README.md assets/activity
+          git add -- assets/activity/*-header.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
