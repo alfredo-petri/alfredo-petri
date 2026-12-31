@@ -24,11 +24,11 @@ I designed the [worker](https://github.com/alfredo-petri/scriptum/blob/main/src/
 
 ### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — AI-assisted software engineering">](https://github.com/alfredo-petri/ai-dev-framework)
 
-I built the AI Dev Framework CLI to distribute shared instructions and reusable agent skills across coding tools.
+I built an open-source framework for software development with AI agents. A CLI and a Model Context Protocol (MCP) server, read-only by default, give different coding tools the same instructions and reusable skills.
 
-The spec-driven workflow assigns planning, implementation, and review to different agents. It calls for human approval of the plan and interface contracts before coding begins.
+In the optional supervised mode, each task needs a signed human approval and must pass verification before the final review. Agents can request approval but cannot sign it, and the framework never merges their changes.
 
-[![Agent orchestration](assets/skills/agent-orchestration.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/agents/feature-module-agent.md) [![Quality review](assets/skills/quality-review.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/sub-agents/quality-guardian.md) [![CLI implementation](assets/skills/cli-implementation.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/bin/cli.js)\
+[![MCP server](assets/skills/mcp-server.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/bin/mcp.js) [![Supervised runtime](assets/skills/supervised-runtime.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/docs/runtime.md) [![Approval tests](assets/skills/approval-tests.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/test/runtime.test.js)\
 <sub>[Changelog](https://github.com/alfredo-petri/ai-dev-framework/blob/master/CHANGELOG.md) · [Publish to npm](https://github.com/alfredo-petri/ai-dev-framework/actions/workflows/npm-publish.yml)</sub>
 
 ### [<img src="assets/activity/morpheus-header.svg" width="100%" height="76" alt="Morpheus — Programmable design systems">](https://github.com/alfredo-petri/morpheus)
