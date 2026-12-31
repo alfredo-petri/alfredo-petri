@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="76" font-family="Arial,sans-serif">
-  <title>AI Dev Framework v1.9.1 — AI-assisted software engineering</title>
+  <title>AI Dev Framework v1.12.0 — Supervised workflows for AI agents</title>
   <style>
     .frame { fill: #f1f5f9; stroke: #d7e0e9; }
     .clearance { x: 280px; width: calc(100% - 572px); }
@@ -74,7 +74,7 @@
       </g>
     </g>
   </g>
-  <text class="name" x="22" y="34">AI Dev Framework<tspan dx="10" font-size="13" font-weight="normal">v1.9.1</tspan></text>
-  <text class="subtitle" x="22" y="56">AI-assisted software engineering</text>
-  <text class="counts" x="100%" dx="-16" y="43" text-anchor="end">My commits: 14 · GitHub release: 1</text>
+  <text class="name" x="22" y="34">AI Dev Framework<tspan dx="10" font-size="13" font-weight="normal">v1.12.0</tspan></text>
+  <text class="subtitle" x="22" y="56">Supervised workflows for AI agents</text>
+  <text class="counts" x="100%" dx="-16" y="43" text-anchor="end">My commits: 24 · Merged PRs: 4 · GitHub releases: 3</text>
 </svg>

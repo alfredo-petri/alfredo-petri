@@ -22,7 +22,7 @@ I designed the [worker](https://github.com/alfredo-petri/scriptum/blob/main/src/
 [![Agent architecture](assets/skills/agent-architecture.svg)](https://github.com/alfredo-petri/scriptum/blob/main/docs/agents.md) [![Run executor](assets/skills/run-executor.svg)](https://github.com/alfredo-petri/scriptum/blob/main/src/ai/executor.ts) [![Authorization tests](assets/skills/authorization-tests.svg)](https://github.com/alfredo-petri/scriptum/blob/main/test/g03-run-revocation.test.ts)\
 <sub>[Latest release](https://github.com/alfredo-petri/scriptum/releases/latest) · [Library CI](https://github.com/alfredo-petri/scriptum/actions/workflows/ci.yml)</sub>
 
-### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — AI-assisted software engineering">](https://github.com/alfredo-petri/ai-dev-framework)
+### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — Supervised workflows for AI agents">](https://github.com/alfredo-petri/ai-dev-framework)
 
 I built an open-source framework for software development with AI agents. A CLI and a Model Context Protocol (MCP) server, read-only by default, give different coding tools the same instructions and reusable skills.
 
@@ -52,11 +52,11 @@ At **Sipal**, I design backend services and web dashboards for business automati
 
 I combined **multimodal OCR and large language models** to extract and validate invoice data. Our automation captured previously unrecorded data, helping teams trace transactions and identify bottlenecks. It also reduced processing time, costs, and manual errors. I added audit trails so teams can see who changed permissions and when.
 
-At **Bike Fácil**, I led frontend architecture and development for white-label web and mobile apps that connect to smart bike stations and use WebSockets for real-time notifications.
+At **Bike Fácil**, I led frontend architecture and development for white-label web and mobile apps that connect to smart bike stations and use WebSockets for real-time notifications. On the backend, I contributed to architectural decisions and reviewed code.
 
 ## Technologies
 
-- **AI:** Context engineering, prompt engineering, agent skills, MCP, multimodal OCR
+- **AI:** Spec-driven development (SDD), context engineering, prompt engineering, agent skills, MCP, multimodal OCR
 - **Applications:** TypeScript, Node.js, NestJS, Fastify, React, Next.js, React Native
 - **Data and delivery:** PostgreSQL, MongoDB, SQL Server, Docker, GitHub Actions
 - **Testing:** Vitest, Jest, Playwright, Testing Library
@@ -65,5 +65,4 @@ At **Bike Fácil**, I led frontend architecture and development for white-label 
 
 <p align="center">
   <a href="https://www.linkedin.com/in/alfredo-augusto-petri/"><img src="assets/connect/linkedin-sunrise.svg" width="49%" height="88" alt="LinkedIn — Alfredo Augusto Petri"></a>
-  <a href="https://alfredopetri.dev.br"><img src="assets/connect/portfolio-moonlight.svg" width="49%" height="88" alt="Portfolio — alfredopetri.dev.br"></a>
 </p>

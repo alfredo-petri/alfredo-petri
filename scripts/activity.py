@@ -12,7 +12,7 @@ HEADER = Template(Path(__file__).with_name("project-header.svg").read_text())
 # Project title, subtitle and horizontal crop of the alpine panorama.
 PROJECTS = {
     "scriptum": ("Scriptum", "AI agents and editorial governance", 0),
-    "ai-dev-framework": ("AI Dev Framework", "AI-assisted software engineering", 320),
+    "ai-dev-framework": ("AI Dev Framework", "Supervised workflows for AI agents", 320),
     "morpheus": ("Morpheus", "Programmable design systems", 640),
 }
 
