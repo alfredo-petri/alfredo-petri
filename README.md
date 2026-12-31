@@ -2,6 +2,11 @@
 
 **Full Stack Software Engineer | Generative AI & AI Agents | Software Architecture**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alfredo-petri/alfredo-petri/main/assets/ascent-night.webp">
+  <img src="https://raw.githubusercontent.com/alfredo-petri/alfredo-petri/main/assets/ascent-day.webp" width="100%" alt="A mountaineer follows a snowy ridge toward the summit.">
+</picture>
+
 I build software that uses generative AI to automate business processes, and developer tools that change how engineering teams plan, implement, and review software.
 
 My work combines software architecture, AI agent orchestration, and context engineering. I design systems that define what agents can access, how their work is validated, and which decisions require human approval.
