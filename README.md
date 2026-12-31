@@ -15,7 +15,7 @@ When I design AI agents, I define what context they receive, which tools they ca
 
 ### [<img src="assets/activity/scriptum-header.svg" width="100%" height="76" alt="Scriptum — AI agents and editorial governance">](https://github.com/alfredo-petri/scriptum)
 
-In Scriptum, AI agents can propose translations but cannot publish them. Readers see the last approved revision until an editor publishes a new one.
+In Scriptum, AI agents can propose translations but cannot publish them. Readers see the last published revision until an editor publishes a new one.
 
 I designed the [worker](https://github.com/alfredo-petri/scriptum/blob/main/src/core/agents/worker.ts) to recheck permissions inside the transaction. If access is revoked mid-run, Scriptum rejects the write but records the cost of the model call.
 
