@@ -64,4 +64,7 @@ Previously, at **Bike Fácil**, I led frontend architecture and development for 
 
 ## Connect
 
-[![LinkedIn](assets/linkedin.svg)](https://www.linkedin.com/in/alfredo-augusto-petri/) [![Portfolio](assets/portfolio.svg)](https://alfredopetri.dev.br)
+<p align="center">
+  <a href="https://www.linkedin.com/in/alfredo-augusto-petri/"><img src="assets/linkedin.svg" width="49%" height="88" alt="LinkedIn — Alfredo Augusto Petri"></a>
+  <a href="https://alfredopetri.dev.br"><img src="assets/portfolio.svg" width="49%" height="88" alt="Portfolio — alfredopetri.dev.br"></a>
+</p>
