@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="119" height="32" viewBox="0 0 119 32">
+  <title>LinkedIn</title>
+  <rect x=".5" y=".5" width="118" height="31" fill="#0a66c2" stroke="#4284c8" rx="6"/>
+  <rect x="11" y="8" width="16" height="16" fill="white" rx="2"/>
+  <path fill="#0a66c2" d="M13 14h2.5v8H13zm4 0h2.4v1.1a2.7 2.7 0 0 1 2.5-1.3c2.6 0 3.1 1.6 3.1 4V22h-2.5v-3.8c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.2V22H17Z"/>
+  <circle cx="14.25" cy="11.6" r="1.45" fill="#0a66c2"/>
+  <text x="35" y="21" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="white">LinkedIn</text>
+  <path d="M99 20l8-8m-7 0h7v7" stroke="white" stroke-width="1.5" fill="none"/>
+</svg>
