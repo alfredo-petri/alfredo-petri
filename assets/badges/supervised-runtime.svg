@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167" height="28" viewBox="0 0 167 28">
+  <title>Supervised runtime</title>
+  <rect width="167" height="28" rx="6" fill="#0a0a0a"/>
+  <text x="9" y="18" font-family="'Geist Mono',ui-monospace,monospace" font-size="12" fill="#fafafa">Supervised runtime</text>
+  <path d="M149 18l8-8m-7 0h7v7" fill="none" stroke="#00b8db" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

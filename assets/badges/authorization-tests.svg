@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="28" viewBox="0 0 174 28">
+  <title>Authorization tests</title>
+  <rect width="174" height="28" rx="6" fill="#0a0a0a"/>
+  <text x="9" y="18" font-family="'Geist Mono',ui-monospace,monospace" font-size="12" fill="#fafafa">Authorization tests</text>
+  <path d="M156 18l8-8m-7 0h7v7" fill="none" stroke="#00b8db" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
