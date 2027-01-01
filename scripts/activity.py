@@ -9,11 +9,11 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets/activity"
 HEADER = Template(Path(__file__).with_name("project-header.svg").read_text())
-# Project title, subtitle and horizontal crop of the alpine panorama.
+# Project title and subtitle for the portfolio's trail motif.
 PROJECTS = {
-    "scriptum": ("Scriptum", "AI agents and editorial governance", 0),
-    "ai-dev-framework": ("AI Dev Framework", "Supervised workflows for AI agents", 320),
-    "morpheus": ("Morpheus", "Programmable design systems", 640),
+    "scriptum": ("Scriptum", "AI agents and editorial governance"),
+    "ai-dev-framework": ("AI Dev Framework", "MCP tools and supervised workflows"),
+    "morpheus": ("Morpheus", "Programmable design systems"),
 }
 
 
@@ -25,7 +25,7 @@ def graphql(query, **variables):
 
 
 def published_version(slug, repo):
-    # The CLI is published to npm without a GitHub Release for every version.
+    # npm is the source of truth for the distributed MCP server.
     if slug == "ai-dev-framework":
         with urlopen("https://registry.npmjs.org/@alfredo-petri%2fai-dev-framework/latest",
                      timeout=15) as response:
@@ -76,14 +76,14 @@ def published_count(slug, page):
 
 
 def project_header(slug, version, counts):
-    name, subtitle, crop = PROJECTS[slug]
+    name, subtitle = PROJECTS[slug]
     release_label = "GitHub release" if slug == "ai-dev-framework" else "Release"
     metrics = []
     for label, value in zip(("My commit", "Merged PR", release_label), counts):
         if value:
             metrics.append(f"{label}{'s' if value != 1 else ''}: {value}")
     return HEADER.substitute(name=name, subtitle=subtitle, version=version,
-                             crop=crop, metrics=" · ".join(metrics))
+                             metrics=" · ".join(metrics))
 
 
 def main():

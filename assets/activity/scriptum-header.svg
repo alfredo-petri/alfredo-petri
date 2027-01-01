@@ -1,80 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="76" font-family="Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="76" font-family="Geist,Arial,system-ui,sans-serif">
   <title>Scriptum v0.8.0 — AI agents and editorial governance</title>
   <style>
-    .frame { fill: #f1f5f9; stroke: #d7e0e9; }
-    .clearance { x: 280px; width: calc(100% - 572px); }
-    .range { transform: translate(calc(50% - 127px), 0) scale(.8); }
-    .far { fill: #dae6ef; }
-    .ice { fill: #b6cede; }
-    .rock { fill: #8eafc7; }
-    .snow { fill: #fff; }
-    .ridge { fill: #7295af; }
-    text { fill: #354c62; font-size: 13px; }
-    .name { font-size: 21px; font-weight: bold; fill: #14577e; }
-    .subtitle { font-size: 15px; }
-    .counts { font-size: 12px; }
+    .card { fill: #fff; stroke: #e5e5e5; }
+    text { fill: #52525b; font-size: 14px; }
+    .name { fill: #0a0a0a; font-size: 21px; font-weight: 600; letter-spacing: -.6px; }
+    .version, .counts { font-family: "Geist Mono",monospace; font-size: 12px; letter-spacing: 0; }
+    .version { fill: #0e7490; font-weight: normal; }
+    .counts { font-size: 11px; }
+    .ridge { transform: translate(calc(50% - 120px), 26px) scale(.68); }
     @media (prefers-color-scheme: dark) {
-      .frame { fill: #17212c; stroke: #32404e; }
-      .far { fill: #233748; }
-      .ice { fill: #39576e; }
-      .rock { fill: #263f55; }
-      .snow { fill: #86a9c1; }
-      .ridge { fill: #1c3043; }
-      text { fill: #c4d2df; }
-      .name { fill: #94d5fb; }
+      .card { fill: #141414; stroke: #303030; }
+      text { fill: #b4b4bb; }
+      .name { fill: #fafafa; }
+      .version { fill: #67e8f9; }
+    }
+    @media (max-width: 946px) {
+      .ridge { transform: translate(calc(50% - 92px), 41px) scale(.47); }
+    }
+    @media (max-width: 799px) {
+      .ridge { display: none; }
     }
     @media (max-width: 720px) {
       .counts { display: none; }
-      .clearance { x: 267px; width: calc(100% - 267px); }
-      .range { transform: translate(calc(100% - 250px), 0) scale(.8); }
+      .ridge { display: inline; transform: translate(calc(100% - 225px), 25px) scale(.69); }
     }
-    @media (max-width: 490px) {
-      .clearance { x: 216px; width: calc(100% - 216px); }
-      .range { transform: translate(calc(100% - 156px), 14px) scale(.52, .65); }
-      .name { transform: translateX(-9px); font-size: 18px; }
-      .subtitle { transform: translateX(-9px); font-size: 12px; }
+    @media (max-width: 511px) {
+      .ridge { transform: translate(calc(100% - 132px), 45px) scale(.4); }
+      .name { font-size: 18px; }
+      text { font-size: 12px; }
     }
-    @media (max-width: 340px) {
-      .range { transform: translate(calc(100% - 99px), 25px) scale(.34, .54); }
+    @media (max-width: 375px) {
+      .ridge { display: none; }
     }
-    @media (max-width: 275px) {
-      .range { display: none; }
+    @media (max-width: 270px) {
+      .name { font-size: 16px; }
+      text { font-size: 10px; }
     }
   </style>
-  <defs>
-    <linearGradient id="margin">
-      <stop stop-color="white" stop-opacity="0"/>
-      <stop offset=".16" stop-color="white"/>
-      <stop offset=".84" stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="opening" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="96">
-      <rect class="clearance" height="95" fill="url(#margin)"/>
-    </mask>
-    <linearGradient id="fade">
-      <stop stop-color="white" stop-opacity="0"/>
-      <stop offset=".35" stop-color="white"/>
-      <stop offset=".65" stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="edges"><rect width="320" height="96" fill="url(#fade)"/></mask>
-  </defs>
-  <rect class="frame" width="100%" height="76" rx="8" stroke-width="2"/>
-  <g mask="url(#opening)">
-    <g class="range">
-      <g mask="url(#edges)">
-        <svg width="320" height="96" viewBox="0 0 320 96">
-          <path class="far" d="M0 64 29 55 42 60 72 39 79 45 85 43 112 60 164 45 209 53 231 31 242 43 248 42 269 62 292 49 330 69 353 48 364 52 391 35 421 59 485 41 524 50 548 32 559 41 566 39 592 56 607 49 653 66 701 38 711 46 718 44 739 58 802 40 852 55 878 35 900 54 912 50 960 68V96H0Z"/>
-          <path class="ice" d="M0 77 57 68 96 48 106 51 136 32 142 33 164 12 173 21 179 22 199 45 211 49 232 64 279 73 351 71 398 57 427 38 431 40 451 22 471 43 478 40 496 16 506 32 512 34 526 52 545 59 562 55 611 73 650 76 703 61 730 42 742 48 766 30 778 29 800 13 808 16 826 38 835 39 850 55 869 50 904 69 960 74V96H0Z"/>
-          <path class="rock" d="M164 12 173 21 179 22 199 45 211 49 232 64 260 78 207 72 184 54 188 63 169 46 174 49 160 31ZM160 39 138 65 146 51 125 65ZM451 22 471 43 463 56 450 41 453 52 441 63 448 40ZM496 16 506 32 512 34 526 52 545 59 576 77 530 70 504 44 511 60 495 48ZM486 45 472 68 451 73ZM800 13 808 16 826 38 835 39 850 55 869 50 900 72 854 65 835 54 845 66 815 51 808 37 811 54 797 32ZM784 36 770 59 748 72Z"/>
-          <path class="snow" d="M75 63 96 48 106 51 136 32 142 33 164 12 173 21 179 22 191 37 172 26 169 30 164 17 156 35 157 26 143 44 145 37 121 53 135 36 105 56 97 52ZM395 62 427 38 431 40 451 22 466 38 453 30 446 43 447 33 429 51 427 45ZM443 68 478 40 496 16 506 32 512 34 523 49 503 34 503 39 496 23 489 40 490 32 467 57 473 49ZM709 59 730 42 742 48 766 30 778 29 800 13 808 16 826 38 815 32 805 20 806 28 799 19 785 41 788 31 770 45 776 33 763 36 739 56 730 47Z"/>
-          <path class="rock" d="M0 88 54 73 67 74 88 65 121 77 147 71 175 79 211 65 236 71 248 67 302 83 370 71 398 78 427 64 466 80 510 65 536 74 557 67 590 76 654 87 716 70 727 71 746 66 788 82 813 69 827 73 860 62 884 75 923 70 960 78V96H0Z"/>
-          <path class="ridge" d="M0 84 43 80 95 90 144 78 178 84 215 76 237 80 259 75 320 89 390 76 438 85 478 77 520 85 563 73 606 86 680 79 736 87 780 73 821 82 846 79 865 83 895 76 960 89V96H0Z"/>
-        </svg>
-      </g>
-    </g>
+  <rect class="card" x=".5" y=".5" width="100%" height="75" style="width:calc(100% - 1px)" rx="10"/>
+  <g class="ridge" fill="none" stroke-linejoin="round">
+    <path d="M0 71.5H48L106 38L130 52L182 12L216 46L236 34L286 71.5H320" stroke="#a1a1aa" stroke-width="1.5"/>
+    <path d="M106 71C150 66 176 62 166 50S190 34 182 13" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/>
+    <circle cx="182" cy="12" r="4" fill="#06b6d4"/>
   </g>
-  <text class="name" x="22" y="34">Scriptum<tspan dx="10" font-size="13" font-weight="normal">v0.8.0</tspan></text>
-  <text class="subtitle" x="22" y="56">AI agents and editorial governance</text>
+  <text class="name" x="16" y="32">Scriptum<tspan class="version" dx="10">v0.8.0</tspan></text>
+  <text x="16" y="56">AI agents and editorial governance</text>
   <text class="counts" x="100%" dx="-16" y="43" text-anchor="end">My commits: 141 · Merged PRs: 15 · Releases: 11</text>
 </svg>

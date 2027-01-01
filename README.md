@@ -3,8 +3,8 @@
 **Full Stack Software Engineer | Generative AI & AI Agents | Software Architecture**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alfredo-petri/alfredo-petri/main/assets/ascent-night.webp">
-  <img src="https://raw.githubusercontent.com/alfredo-petri/alfredo-petri/main/assets/ascent-day.webp" width="100%" alt="A mountaineer follows a snowy ridge toward the summit.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/trail-dark.svg">
+  <img src="assets/trail-light.svg" width="100%" alt="A cyan trail winds up a snowy mountain to a summit flag.">
 </picture>
 
 I build **generative AI systems** for business automation and **developer tools** for planning, implementation, and code review.
@@ -22,14 +22,14 @@ I designed the [worker](https://github.com/alfredo-petri/scriptum/blob/main/src/
 [![Agent architecture](assets/skills/agent-architecture.svg)](https://github.com/alfredo-petri/scriptum/blob/main/docs/agents.md) [![Run executor](assets/skills/run-executor.svg)](https://github.com/alfredo-petri/scriptum/blob/main/src/ai/executor.ts) [![Authorization tests](assets/skills/authorization-tests.svg)](https://github.com/alfredo-petri/scriptum/blob/main/test/g03-run-revocation.test.ts)\
 <sub>[Latest release](https://github.com/alfredo-petri/scriptum/releases/latest) · [Library CI](https://github.com/alfredo-petri/scriptum/actions/workflows/ci.yml)</sub>
 
-### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — Supervised workflows for AI agents">](https://github.com/alfredo-petri/ai-dev-framework)
+### [<img src="assets/activity/ai-dev-framework-header.svg" width="100%" height="76" alt="AI Dev Framework — MCP tools and supervised workflows">](https://github.com/alfredo-petri/ai-dev-framework)
 
-I built an open-source framework for software development with AI agents. A CLI and a Model Context Protocol (MCP) server, read-only by default, give different coding tools the same instructions and reusable skills.
+I built AI Dev Framework so coding assistants can follow the same engineering practices without maintaining a separate set of instructions for each tool. A local Model Context Protocol (MCP) server now serves the entire catalog: 27 prompts, 23 reference documents, and five read-only tools for finding skills, planning changes, and reviewing handoffs.
 
-In the optional supervised mode, each task needs a signed human approval and must pass verification before the final review. Agents can request approval but cannot sign it, and the framework never merges their changes.
+Loading a prompt gives an agent instructions, not permission to act. In supervised mode, an agent can request approval but cannot sign it. The framework verifies each approved task in a separate Git worktree and returns proposed changes for human review without merging them.
 
 [![MCP server](assets/skills/mcp-server.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/bin/mcp.js) [![Supervised runtime](assets/skills/supervised-runtime.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/docs/runtime.md) [![Approval tests](assets/skills/approval-tests.svg)](https://github.com/alfredo-petri/ai-dev-framework/blob/master/test/runtime.test.js)\
-<sub>[Changelog](https://github.com/alfredo-petri/ai-dev-framework/blob/master/CHANGELOG.md) · [Publish to npm](https://github.com/alfredo-petri/ai-dev-framework/actions/workflows/npm-publish.yml)</sub>
+<sub>[npm package](https://www.npmjs.com/package/@alfredo-petri/ai-dev-framework) · [Latest release](https://github.com/alfredo-petri/ai-dev-framework/releases/latest) · [Package CI](https://github.com/alfredo-petri/ai-dev-framework/actions/workflows/quality.yml)</sub>
 
 ### [<img src="assets/activity/morpheus-header.svg" width="100%" height="76" alt="Morpheus — Programmable design systems">](https://github.com/alfredo-petri/morpheus)
 
@@ -64,5 +64,6 @@ At **Bike Fácil**, I led frontend architecture and development for white-label 
 ## Connect
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/alfredo-augusto-petri/"><img src="assets/connect/linkedin-sunrise.svg" width="49%" height="88" alt="LinkedIn — Alfredo Augusto Petri"></a>
+  <a href="https://www.linkedin.com/in/alfredo-augusto-petri/"><img src="assets/connect/linkedin-trail.svg" width="49%" height="88" alt="LinkedIn — Alfredo Augusto Petri"></a>
+  <a href="https://alfredopetri.dev.br/"><img src="assets/connect/portfolio-trail.svg" width="49%" height="88" alt="Portfolio — alfredopetri.dev.br"></a>
 </p>
